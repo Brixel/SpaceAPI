@@ -21,8 +21,8 @@ public class SpaceState : SpaceApi
         return new SpaceState()
         {
             Space = "Brixel",
-            Logo = "https://www.brixel.be/wp-content/uploads/2015/09/Logo_small_transparant.png",
-            Url = "http://brixel.be",
+            Logo = "https://brixel.be/logo-full.svg",
+            Url = "https://brixel.be",
             Location = new Location
             {
                 Address = "Spalbeekstraat 34, 3510 Spalbeek, Belgium",
@@ -44,7 +44,7 @@ public class SpaceState : SpaceApi
             },
             Projects = new List<string>()
             {
-                "https://www.brixel.be/projecten/"
+                "https://brixel.be/projecten"
             }.ToArray(),
             State = new State()
             {
