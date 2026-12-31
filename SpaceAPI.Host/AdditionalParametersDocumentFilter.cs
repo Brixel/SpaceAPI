@@ -1,4 +1,4 @@
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using System.Linq;
 
@@ -10,7 +10,10 @@ namespace SpaceAPI.Host
         {
             foreach (var schema in context.SchemaRepository.Schemas.Where(schema => schema.Value.AdditionalProperties == null))
             {
-                schema.Value.AdditionalPropertiesAllowed = true;
+                if (schema.Value is OpenApiSchema openApiSchema)
+                {
+                    openApiSchema.AdditionalPropertiesAllowed = true;
+                }
             }
         }
     }
